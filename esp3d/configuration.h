@@ -80,6 +80,14 @@
  */
 //#define USB_SERIAL_FEATURE
 
+/* USB Serial: leave DTR/RTS alone
+ * By default DTR and RTS are set after each write to the USB device.
+ * Printer boards with a USB-UART chip (CH340, CP210x, FTDI) often wire DTR
+ * to the MCU reset (Arduino-style auto reset): changing DTR resets the
+ * printer and kills a running print. Define this to never change DTR/RTS.
+ */
+//#define USB_SERIAL_NO_CONTROL_LINES
+
 /* Native USB serial client (USB CDC device)
  * For boards without USB-UART chip (ex: Wemos S2 mini)
  * Needs ARDUINO_USB_CDC_ON_BOOT=1, ESP32 S2/S3/C3/C6 only

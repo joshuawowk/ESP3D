@@ -441,13 +441,12 @@ size_t ESP3DUsbSerialService::writeBytes(const uint8_t *buffer, size_t size) {
   }
   esp3d_log("writeBytes %d : %s", size, (const char *)buffer);
   if (_vcp_ptr && _vcp_ptr->tx_blocking((uint8_t *)buffer, size) == ESP_OK) {
+#if !defined(USB_SERIAL_NO_CONTROL_LINES)
     if (!(_vcp_ptr && _vcp_ptr->set_control_line_state(true, true) == ESP_OK)) {
       esp3d_log_e("Failed to set control line state");
       return 0;
-
-      esp3d_log_e("Failed to send message");
-      return 0;
     }
+#endif  // !USB_SERIAL_NO_CONTROL_LINES
     return size;
   }
   if (!_vcp_ptr) {
